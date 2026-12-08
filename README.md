@@ -1,406 +1,144 @@
-\# TaskFlow – Team Project Management Platform
+# TaskFlow - Project Management Platform
 
+[![Demo](https://img.shields.io/badge/Demo-Online-brightgreen)](YOUR_VERCEL_URL)
+[![Backend](https://img.shields.io/badge/Backend-Django%20REST%20API-blue)](https://docs.djangoproject.com/)
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Tailwind-black)](https://reactjs.org/)
 
+**A full-stack project management web application built for software development teams, featuring real-time task collaboration, Kanban boards, and role-based access control.**
 
-A full-stack project management application designed to help teams organize projects, assign tasks, manage deadlines, and track progress through role-based access control.
+## 🚀 Live Demo
 
+**Demo Credentials:**
+- **Username:** demo
+- **Password:** demo123
+- **URL:** [Coming Soon - Deployed to Vercel](https://taskflow.vercel.app) *(Replace with your actual URL)*
 
+## ✨ Features
 
-\## Overview
+### Project Management
+- Create and manage projects with custom fields
+- Add team members with role-based permissions
+- Track project progress with real-time updates
 
+### Task Management
+- Kanban-style drag-and-drop board
+- Task creation with priorities and deadlines
+- Real-time status updates across all team members
+- Task assignment and progress tracking
 
+### Team Collaboration
+- User authentication with JWT tokens
+- Role-based access control (Admin, Manager, Member)
+- Dark/light mode theme switching
+- Responsive design for all devices
 
-TaskFlow provides a centralized workspace where administrators, project managers, and team members can collaborate and monitor project progress.
+## 🛠️ Tech Stack
 
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | React 19, Tailwind CSS, Vite, Axios |
+| **Backend** | Django 5.2, Django REST Framework, PostgreSQL |
+| **Authentication** | JWT (djangorestframework-simplejwt) |
+| **Deployment** | Vercel (Frontend), Render (Backend) |
 
-
-\## Technology Stack
-
-
-
-\*\*Frontend\*\*
-
-\- React
-
-\- Vite
-
-\- Tailwind CSS
-
-\- Axios
-
-\- React Router
-
-\- Lucide React
-
-
-
-\*\*Backend\*\*
-
-\- Python
-
-\- Django
-
-\- Django REST Framework
-
-\- JWT Authentication
-
-
-
-\*\*Database\*\*
-
-\- PostgreSQL
-
-
-
-\*\*Testing and Tools\*\*
-
-\- Pytest / Django REST Framework testing
-
-\- Git and GitHub
-
-\- Visual Studio Code
-
-
-
-\## Features
-
-
-
-\- JWT-based user authentication
-
-\- Role-based access control
-
-\- Admin, Manager, and Member roles
-
-\- Project creation and management
-
-\- Add team members to projects
-
-\- Task creation and assignment
-
-\- Task priorities: Low, Medium, High
-
-\- Task statuses: To Do, In Progress, Completed
-
-\- Due-date management
-
-\- Paginated API responses
-
-\- Permission-controlled task updates
-
-\- Automatic access-token refresh
-
-\- Responsive React dashboard
-
-
-
-\## User Roles
-
-
-
-| Role | Permissions |
-
-|---|---|
-
-| Admin | View and manage projects and tasks |
-
-| Manager | Manage own projects and their tasks |
-
-| Member | View joined projects and update assigned task statuses |
-
-
-
-\## Project Structure
-
-
-
-```text
-
-TaskFlow/
-
-├── backend/
-
-│   ├── accounts/
-
-│   ├── projects/
-
-│   ├── tasks/
-
-│   ├── config/
-
-│   ├── manage.py
-
-│   ├── requirements.txt
-
-│   └── .env.example
-
-│
-
-├── frontend/
-
-│   ├── src/
-
-│   │   ├── services/
-
-│   │   ├── App.jsx
-
-│   │   └── index.css
-
-│   ├── package.json
-
-│   └── vite.config.js
-
-│
-
-├── .gitignore
-
-└── README.md
+## 📁 Project Structure
 
 ```
+taskflow/
+├── backend/                 # Django REST API
+│   ├── accounts/           # User authentication
+│   ├── projects/           # Project management
+│   ├── tasks/              # Task management
+│   └── config/             # Django settings
+├── frontend/              # React SPA
+│   ├── src/
+│   │   ├── components/     # Reusable UI components
+│   │   ├── pages/          # Main application pages
+│   │   └── services/       # API integration
+│   ├── index.html
+│   └── vite.config.js
+├── README.md
+└── requirements.txt
+```
 
+## 🔧 Getting Started
 
+### Prerequisites
+- Python 3.11+
+- Node.js 18+
+- PostgreSQL 15+
 
-\## Installation and Setup
-
-
-
-\### 1. Clone the repository
-
-
+### Backend Setup
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd TaskFlow
-
-```
-
-
-
-\### 2. Backend setup
-
-
-
-Create and activate a virtual environment:
-
-
-
-```powershell
-
 cd backend
-
 python -m venv venv
-
-.\\venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-Install dependencies:
-
-
-
-```powershell
-
+source venv/bin/activate  # Linux/Mac
+# .\venv\Scripts\activate  # Windows
 pip install -r requirements.txt
-
-```
-
-
-
-Create your local environment file:
-
-
-
-```powershell
-
-Copy-Item .env.example .env
-
-```
-
-
-
-Update `.env` with your own Django secret key and PostgreSQL credentials.
-
-
-
-Create the PostgreSQL database named `taskflow\_db` before running migrations.
-
-
-
-Run migrations:
-
-
-
-```powershell
-
 python manage.py migrate
-
-```
-
-
-
-Start the backend:
-
-
-
-```powershell
-
 python manage.py runserver
-
 ```
 
+### Frontend Setup
 
-
-Backend URL: http://127.0.0.1:8000/
-
-
-
-\### 3. Frontend setup
-
-
-
-Open another terminal:
-
-
-
-```powershell
-
+```bash
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
+### Environment Variables
 
-
-Frontend URL: http://localhost:5173/
-
-
-
-\## API Endpoints
-
-
-
-| Method | Endpoint | Purpose |
-
-|---|---|---|
-
-| POST | `/api/auth/register/` | Register a user |
-
-| POST | `/api/auth/login/` | Login |
-
-| POST | `/api/auth/refresh/` | Refresh access token |
-
-| GET | `/api/projects/` | List projects |
-
-| POST | `/api/projects/` | Create project |
-
-| POST | `/api/projects/{id}/members/` | Add project member |
-
-| GET | `/api/tasks/` | List tasks |
-
-| POST | `/api/tasks/` | Create task |
-
-| PATCH | `/api/tasks/{id}/` | Update task |
-
-
-
-Authenticated endpoints require a JWT access token.
-
-
-
-\## Running Tests
-
-
-
-From the backend directory:
-
-
-
-```powershell
-
-python manage.py test tasks
+Create a `.env` file in the root:
 
 ```
-
-
-
-The current automated test suite covers task permissions and role-based access.
-
-
-
-\## Production Build
-
-
-
-From the frontend directory:
-
-
-
-```powershell
-
-npm run build
-
+DEBUG=True
+SECRET_KEY=your-secret-key
+DATABASE_URL=postgres://user:password@localhost/dbname
 ```
 
+## 🌐 API Endpoints
 
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/auth/login/` | POST | User login |
+| `/api/auth/register/` | POST | User registration |
+| `/api/projects/` | GET, POST | List/Create projects |
+| `/api/projects/{id}/tasks/` | GET | List project tasks |
+| `/api/tasks/` | GET, POST | List/Create tasks |
+| `/api/tasks/{id}/` | PATCH | Update task |
 
-\## Security
+## 🎯 Development Roadmap
 
+- [x] User authentication
+- [x] Project management
+- [x] Task CRUD operations
+- [x] Kanban board
+- [ ] Calendar view
+- [ ] File attachments
+- [ ] Email notifications
+- [ ] Advanced analytics
 
+## 📊 Resume-Worthy Skills
 
-\- Keep `.env` files private.
+This project demonstrates expertise in:
+- Full-stack web development (Django + React)
+- RESTful API design
+- Role-based access control
+- Real-time database operations
+- Modern CSS frameworks (Tailwind CSS)
+- CI/CD and deployment practices
+- Database modeling and relationships
 
-\- Never commit database passwords or Django secret keys.
+## 🤝 Contributing
 
-\- Configure production environment variables before deployment.
+This is a portfolio project. Feel free to fork and experiment!
 
-\- Use HTTPS and secure production settings when deploying.
+## 📄 License
 
+This project is for demonstration purposes.
 
+---
 
-\## Future Improvements
-
-
-
-\- Task search and filtering
-
-\- Notifications and reminders
-
-\- Project analytics and reporting
-
-\- Team activity tracking
-
-\- Production deployment
-
-\- Improved automated test coverage
-
-
-
-\## Author
-
-
-
-Developed as a full-stack software engineering portfolio project.
-
-
-
-\*\*Project:\*\* TaskFlow – Team Project Management Platform
-
-
-
-\*\*Technologies:\*\* Django REST Framework, React, PostgreSQL, JWT
-
-
-
-\---
-
-
-
-\*Built to demonstrate full-stack development, REST API design, authentication, database integration, and role-based permissions.\*
-
+** Made with ❤️ by SUMANTH **

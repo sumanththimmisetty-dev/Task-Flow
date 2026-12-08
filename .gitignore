@@ -1,4 +1,4 @@
-@'# Node modules
+# Node modules
 node_modules/
 
 # Python cache
@@ -7,24 +7,24 @@ node_modules/
 *$py.class
 *.so
 
-# Environment variables
+# Virtual environments
+venv/
+.venv/
+env/
 .env
 .env.LOCAL
 
 # Django
 *.sqlite3
-db.sqlite3
-*.log
+
+# Build outputs
+/frontend/dist/
+/build/
 
 # VSCode
 .vscode/
 .idea/
 
-# Build outputs
-dist/
-build/
-frontend/dist/
-
 # OS files
 .DS_Store
-Thumbs.db'@ | Out-File -FilePath .gitignore -Encoding utf8
+Thumbs.db
