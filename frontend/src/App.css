@@ -1,0 +1,300 @@
+/* ========================================
+   TASKFLOW - APPLICATION THEME
+======================================== */
+
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+main {
+  color: var(--text-primary);
+}
+
+/* Main content panels and cards */
+
+main section,
+main > div > section {
+  background-color: var(--bg-secondary);
+  border-color: var(--border);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+main section h3,
+main section h2 {
+  color: var(--text-primary);
+}
+
+/* Text adaptation */
+
+main .text-slate-900,
+main .text-gray-900 {
+  color: var(--text-primary);
+}
+
+main .text-slate-500,
+main .text-gray-500,
+main .text-gray-600 {
+  color: var(--text-secondary);
+}
+
+main .text-slate-400 {
+  color: var(--text-muted);
+}
+
+/* Form controls */
+
+main input,
+main select,
+main textarea,
+input,
+select,
+textarea {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Tables */
+
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+main thead {
+  background: var(--bg-tertiary);
+}
+
+main th,
+main td {
+  border-color: var(--border);
+}
+
+main tbody tr:hover {
+  background: var(--bg-tertiary);
+}
+
+/* Interactive controls */
+
+main button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+main button:active {
+  transform: scale(0.98);
+}
+
+/* Theme-aware neutral backgrounds */
+
+main .bg-white {
+  background-color: var(--bg-secondary);
+}
+
+main .bg-slate-50,
+main .bg-slate-100,
+main .bg-gray-50 {
+  background-color: var(--bg-tertiary);
+}
+
+/* Blue accent */
+
+main .text-blue-600 {
+  color: var(--accent);
+}
+
+main .border-blue-600 {
+  border-color: var(--accent);
+}
+
+/* Login screen */
+
+:root[data-theme="dark"] .min-h-screen.bg-slate-950 .bg-white {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .min-h-screen.bg-slate-950 input {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Smooth theme transitions */
+
+body,
+main,
+aside,
+section,
+input,
+select,
+textarea,
+table,
+thead,
+tbody,
+tr,
+td,
+th {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* ========================================
+   TASKFLOW - FULL PAGE THEME FIX
+======================================== */
+
+/* Main application background */
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary);
+}
+
+/* Dashboard outer background */
+:root[data-theme="light"] .min-h-screen.bg-slate-100 {
+  background: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .min-h-screen.bg-slate-100 {
+  background: #0b1120 !important;
+}
+
+/* Main dashboard content */
+:root[data-theme="dark"] main {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+:root[data-theme="light"] main {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Headings and normal text */
+:root[data-theme="dark"] main .text-slate-900,
+:root[data-theme="dark"] main .text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+:root[data-theme="dark"] main .text-slate-700,
+:root[data-theme="dark"] main .text-gray-700 {
+  color: #e2e8f0 !important;
+}
+
+:root[data-theme="dark"] main .text-slate-600,
+:root[data-theme="dark"] main .text-gray-600,
+:root[data-theme="dark"] main .text-slate-500,
+:root[data-theme="dark"] main .text-gray-500 {
+  color: #cbd5e1 !important;
+}
+
+:root[data-theme="dark"] main .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Light theme text */
+:root[data-theme="light"] main .text-slate-900,
+:root[data-theme="light"] main .text-gray-900 {
+  color: #0f172a !important;
+}
+
+/* Theme-aware page backgrounds */
+:root[data-theme="dark"] main .bg-white {
+  background-color: #111827 !important;
+}
+
+:root[data-theme="dark"] main .bg-slate-50,
+:root[data-theme="dark"] main .bg-slate-100,
+:root[data-theme="dark"] main .bg-gray-50 {
+  background-color: #1e293b !important;
+}
+
+/* Borders */
+:root[data-theme="dark"] main .border-slate-200,
+:root[data-theme="dark"] main .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+/* Form controls */
+:root[data-theme="dark"] main input,
+:root[data-theme="dark"] main select,
+:root[data-theme="dark"] main textarea {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+:root[data-theme="dark"] main input::placeholder,
+:root[data-theme="dark"] main textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* ========================================
+   LOGIN PAGE - ALWAYS LIGHT THEME
+======================================== */
+
+.login-page {
+  min-height: 100vh;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.login-page .login-card {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0;
+}
+
+.login-page h1,
+.login-page label {
+  color: #0f172a !important;
+}
+
+.login-page p {
+  color: #64748b;
+}
+
+.login-page input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.login-page input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.login-page input:focus {
+  border-color: #2563eb !important;
+}
+
+.login-page button {
+  color: #ffffff !important;
+}

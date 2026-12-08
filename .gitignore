@@ -1,0 +1,30 @@
+@'# Node modules
+node_modules/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment variables
+.env
+.env.LOCAL
+
+# Django
+*.sqlite3
+db.sqlite3
+*.log
+
+# VSCode
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db'@ | Out-File -FilePath .gitignore -Encoding utf8
