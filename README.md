@@ -10,6 +10,7 @@
 
 **Demo Credentials:**
 - **Username:** demo
+- **MailId:** demo@taskflow.com
 - **Password:** demo123
 - **URL:** [Coming Soon - Deployed to Vercel](https://taskflow.vercel.app) *(Replace with your actual URL)*
 
